@@ -1,7 +1,9 @@
+//Handles the user interaction with the program
 class UserInteraction
 {
     private EmploymentManagement _em = new();
 
+    //The user interacts with the program using this method
     public void Start()
     {
         Console.WriteLine("Welcome to the Employee Management System. What would you like to do?");
@@ -9,7 +11,7 @@ class UserInteraction
         Console.WriteLine("2. View an employee");
         Console.WriteLine("3. View all employees");
         Console.WriteLine("4. Edit an employee data");
-        Console.WriteLine("Type the corresponding number of your choice to continue");
+        Console.WriteLine("Type the corresponding number of your choice to continue:\n");
 
         string? inputStr = Console.ReadLine();
 
@@ -35,10 +37,11 @@ class UserInteraction
             this.EditEmployeeData();
         }
 
-        Console.WriteLine("Thank You for using our program. Here is a list of all employees for your view.");
+        Console.WriteLine("Thank You for using our program.");
         return;
     }
 
+    //An interactive function to create a new employee
     private void CreateEmployee()
     {
         Console.WriteLine("Create a code: Four letter word that alternates letter and number like this: e.g a2b3");
@@ -63,6 +66,7 @@ class UserInteraction
         _em.CreateEmployee(code, name, gender, dob, doe, role, skills);
     }
 
+    //An interactive function to view an employee
     private void DisplayAnEmployee()
     {
         Console.WriteLine("Type the employee code");
@@ -75,28 +79,29 @@ class UserInteraction
         _em.DisplayAnEmployee(code);
     }
 
+    //An interactive method to update an employee
     private void EditEmployeeData()
-{
-    Console.WriteLine("Type the code of Employee to update");
-    string? code = Console.ReadLine();
-
-    if (string.IsNullOrWhiteSpace(code))
     {
-        Console.WriteLine("You have to put in the code to edit. Exiting...");
-        return;
+        Console.WriteLine("Type the code of Employee to update");
+        string? code = Console.ReadLine();
+
+        if (string.IsNullOrWhiteSpace(code))
+        {
+            Console.WriteLine("You have to put in the code to edit. Exiting...");
+            return;
+        }
+
+        _em.DisplayAnEmployee(code);
+
+        Console.WriteLine("Edit the role (or press Enter to leave unchanged):");
+        string? roleInput = Console.ReadLine();
+        string? newRole = string.IsNullOrWhiteSpace(roleInput) ? null : roleInput;
+
+        Console.WriteLine("Edit the skills (use @ to separate skills, or press Enter to leave unchanged):");
+        string? skillsInput = Console.ReadLine();
+        string? newSkills = string.IsNullOrWhiteSpace(skillsInput) ? null : skillsInput;
+
+        _em.EditEmployeeData(code, newRole, newSkills);
     }
-
-    _em.DisplayAnEmployee(code);
-
-    Console.WriteLine("Edit the role (or press Enter to leave unchanged):");
-    string? roleInput = Console.ReadLine();
-    string? newRole = string.IsNullOrWhiteSpace(roleInput) ? null : roleInput;
-
-    Console.WriteLine("Edit the skills (use @ to separate skills, or press Enter to leave unchanged):");
-    string? skillsInput = Console.ReadLine();
-    string? newSkills = string.IsNullOrWhiteSpace(skillsInput) ? null : skillsInput;
-
-    _em.EditEmployeeData(code, newRole, newSkills);
-}
 
 }
